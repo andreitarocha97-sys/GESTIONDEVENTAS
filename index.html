@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gestión de ventas en punto de venta | Dashboard BPMN</title>
+  <style>
+    :root {
+      --navy: #0f2742;
+      --navy-2: #193a5f;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 1px 3px rgba(15, 39, 66, .06), 0 4px 14px rgba(15, 39, 66, .04);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden
+    }
+
+    body {
+      margin: 0;
+      font: 14.5px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      padding: 16px 22px;
+      box-shadow: 0 2px 10px rgba(15, 39, 66, .16)
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: -.2px
+    }
+
+    .brand small {
+      display: block;
+      opacity: .88;
+      font-size: 12.5px;
+      margin-top: 3px
+    }
+
+    .role-box {
+      min-width: 250px;
+      flex: 0 1 290px
+    }
+
+    .role-box label {
+      color: #dbeafe;
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 600;
+      display: block
+    }
+
+    .role-box select {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1
+    }
+
+    /* Subnav */
+    .subnav {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20
+    }
+
+    .subnav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .nav-tab {
+      background: #f8fafc;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px
+    }
+
+    .nav-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy)
+    }
+
+    .bpm-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 20px auto;
+      padding: 0 18px 28px
+    }
+
+    /* KPI Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 18px
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      position: relative;
+      overflow: hidden
+    }
+
+    .stat::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--blue)
+    }
+
+    .stat.kpi-ok::before {
+      background: var(--green)
+    }
+
+    .stat.kpi-warn::before {
+      background: var(--amber)
+    }
+
+    .stat.kpi-rev::before {
+      background: #0284c7
+    }
+
+    .stat.kpi-inv::before {
+      background: #475569
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .3px
+    }
+
+    .stat b {
+      display: block;
+      font-size: 25px;
+      color: var(--navy);
+      margin: 4px 0 2px;
+      line-height: 1.15
+    }
+
+    .stat .stat-sub {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    /* Layout Grids */
+    .dash-charts {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr .9fr;
+      gap: 16px;
+      margin-bottom: 18px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px
+    }
+
+    .grid.single-col {
+      grid-template-columns: 1fr
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 0;
+      color: var(--navy)
+    }
+
+    h3 {
+      font-size: 14.5px;
+      margin: 16px 0 8px;
+      color: var(--navy)
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin: 10px 0 5px
+    }
+
+    input,
+    select,
+    button {
+      font: inherit
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text)
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--blue)
+    }
+
+    input:disabled,
+    select:disabled {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed
+    }
+
+    input.invalid {
+      border-color: var(--red);
+      background: #fff8f8
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 13px;
+      min-height: 38px;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity .15s, transform .05s
+    }
+
+    button:hover:not(:disabled) {
+      opacity: .92
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px)
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--navy)
+    }
+
+    button.danger {
+      background: var(--red)
+    }
+
+    button.success {
+      background: var(--green)
+    }
+
+    button.warn {
+      background: var(--amber)
+    }
+
+    button.sm {
+      padding: 5px 9px;
+      min-height: 31px;
+      font-size: 12px
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12.5px
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top
+    }
+
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    th {
+      color: #475569;
+      background: #f8fafc;
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 12px
+    }
+
+    .code-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      background: #eef2ff;
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .qty-ctrl input {
+      width: 56px;
+      padding: 4px 6px;
+      text-align: center
+    }
+
+    .inv-input {
+      width: 76px;
+      padding: 5px 6px
+    }
+
+    /* Pills & Notices */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .pill.ok {
+      background: var(--green-soft);
+      color: #14532d
+    }
+
+    .pill.warn {
+      background: var(--amber-soft);
+      color: #78350f
+    }
+
+    .pill.bad {
+      background: var(--red-soft);
+      color: #7f1d1d
+    }
+
+    .pill.info {
+      background: var(--blue-soft);
+      color: #1e40af
+    }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: #1e3a8a
+    }
+
+    .notice.error {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      color: #7f1d1d
+    }
+
+    .notice.success {
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+      color: #14532d
+    }
+
+    .notice.warn {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      color: #78350f
+    }
+
+    .stock-alert {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #78350f
+    }
+
+    .stock-alert .actions {
+      margin-top: 8px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .right {
+      text-align: right
+    }
+
+    .total {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 10px
+    }
+
+    /* Charts & BPMN Visuals */
+    .chart-box {
+      margin-top: 8px
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 6px 0
+    }
+
+    .legend {
+      display: grid;
+      gap: 7px;
+      flex: 1;
+      min-width: 160px
+    }
+
+    .legend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 4px
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      gap: 8px
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width .25s ease
+    }
+
+    /* Stock alerts list */
+    .alert-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 260px;
+      overflow-y: auto
+    }
+
+    .alert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 12.5px
+    }
+
+    .alert-item.crit {
+      background: #fef2f2;
+      border-color: #fecaca
+    }
+
+    .alert-item.low {
+      background: #fffbeb;
+      border-color: #fde68a
+    }
+
+    /* BPMN Swimlane Flow */
+    .bpmn-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px
+    }
+
+    .bpmn-step {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 11px;
+      background: #f8fafc
+    }
+
+    .bpmn-step strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-bottom: 3px
+    }
+
+    .bpmn-step span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block
+    }
+
+    /* Filters & Admin form */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 10px;
+      align-items: end;
+      margin-top: 10px
+    }
+
+    .admin-add-box {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc
+    }
+
+    .admin-add-grid {
+      display: grid;
+      grid-template-columns: 100px 1.4fr 110px 100px auto;
+      gap: 8px;
+      align-items: end
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 10px 16px 26px
+    }
+
+    @media(max-width:1100px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .dash-charts {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .bpmn-flow {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:900px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .dash-charts {
+        grid-template-columns: 1fr
+      }
+
+      .admin-add-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:600px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .filter-bar {
+        grid-template-columns: 1fr
+      }
+
+      .bpmn-flow {
+        grid-template-columns: 1fr
+      }
+
+      header {
+        padding: 14px 16px
+      }
+
+      .role-box {
+        width: 100%;
+        flex: 1 1 100%
+      }
+
+      input,
+      select {
+        font-size: 16px
+      }
+
+      .panel {
+        padding: 14px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Gestión de ventas en punto de venta</h1>
+        <small>Dashboard gerencial y operativo basado en proceso BPMN · Prototipo académico sin datos reales</small>
+      </div>
+      <div class="role-box">
+        <label for="role">Perfil de demostración (simulado)</label>
+        <select id="role">
+          <option value="cajero">Cajero / asesor de ventas</option>
+          <option value="admin">Administración / supervisión</option>
+          <option value="cliente">Cliente (solo consulta)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Navegación del tablero">
+    <div class="subnav-inner">
+      <div class="nav-tabs" id="viewTabs">
+        <button type="button" class="nav-tab active" data-view="all">Vista completa</button>
+        <button type="button" class="nav-tab" data-view="pos">Punto de venta</button>
+        <button type="button" class="nav-tab" data-view="tracking">Seguimiento y supervisión</button>
+        <button type="button" class="nav-tab" data-view="inventory">Inventario y alertas</button>
+      </div>
+      <div class="bpm-chip-row">
+        <span class="muted"><strong>Responsables BPMN:</strong> Cajero · Sistema · Cliente · Administración</span>
+        <span id="roleStatus" class="pill ok">Perfil activo: Cajero / asesor</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- KPI Cards -->
+    <section class="stats" aria-label="Indicadores clave de ventas e inventario">
+      <div class="stat">
+        <div class="stat-label">Total de ventas</div>
+        <b id="sTotal">0</b>
+        <div class="stat-sub" id="sTotalSub">0 rechazadas</div>
+      </div>
+      <div class="stat kpi-ok">
+        <div class="stat-label">Ventas confirmadas</div>
+        <b id="sApproved">0</b>
+        <div class="stat-sub" id="sRate">Tasa de confirmación: 0%</div>
+      </div>
+      <div class="stat kpi-warn">
+        <div class="stat-label">Ventas pendientes</div>
+        <b id="sPending">0</b>
+        <div class="stat-sub" id="sPendingSub">0 revisión · 0 crédito</div>
+      </div>
+      <div class="stat kpi-rev">
+        <div class="stat-label">Total confirmado</div>
+        <b id="sRevenue">$0.00</b>
+        <div class="stat-sub" id="sAvgTicket">Ticket promedio: $0.00</div>
+      </div>
+      <div class="stat kpi-inv">
+        <div class="stat-label">Existencias / alertas</div>
+        <b id="sStockUnits">0</b>
+        <div class="stat-sub" id="sLowStockCount">0 productos en alerta</div>
+      </div>
+    </section>
+
+    <!-- Dashboard Charts & Stock Alerts -->
+    <section class="dash-charts" id="sectionAnalytics" data-section="analytics">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Distribución de estados BPMN</h2>
+            <div class="muted">Ciclo de vida de solicitudes registradas</div>
+          </div>
+          <span class="pill info" id="chartTotalBadge">0 reg.</span>
+        </div>
+        <div id="chartBpmnStatus" class="chart-box"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Ventas por forma de pago</h2>
+            <div class="muted">Monto acumulado y volumen por canal</div>
+          </div>
+        </div>
+        <div id="chartPayments" class="chart-box"></div>
+        <h3>Top productos confirmados</h3>
+        <div id="chartTopProducts" class="chart-box"></div>
+      </div>
+
+      <div class="panel" id="stockAlertsPanel">
+        <div class="panel-head">
+          <div>
+            <h2>Alertas de stock</h2>
+            <div class="muted">Productos agotados o con stock bajo (&le; 5 u.)</div>
+          </div>
+          <span class="pill warn" id="alertBadge">0 alertas</span>
+        </div>
+        <div id="stockAlertsList" class="alert-list"></div>
+      </div>
+    </section>
+
+    <!-- Operational Grid: POS + Tracking/Admin -->
+    <div class="grid" id="mainGrid">
+      <section class="panel" id="sectionPos" data-section="pos">
+        <div class="panel-head">
+          <div>
+            <h2>1. Registrar una venta (POS)</h2>
+            <div class="muted">El cajero busca por nombre o código, arma el carrito y selecciona el pago.</div>
+          </div>
+          <span class="pill info">Responsable: Cajero / Sistema</span>
+        </div>
+        <div id="roleLockBanner" class="notice warn hidden"></div>
+
+        <label for="search">Buscar producto por nombre o código</label>
+        <input id="search" placeholder="Ej. Granola o P001">
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="products"></tbody>
+          </table>
+        </div>
+
+        <h3>Carrito de venta</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cart"></tbody>
+          </table>
+        </div>
+        <div class="right total" id="grandTotal">Total: $0.00</div>
+
+        <div id="stockAlert" class="stock-alert hidden"></div>
+
+        <label for="payment">Forma de pago</label>
+        <select id="payment">
+          <option value="Efectivo">Efectivo (confirmación directa)</option>
+          <option value="Transferencia">Transferencia (requiere referencia y revisión)</option>
+          <option value="Crédito pendiente">Pago pendiente / crédito autorizado</option>
+        </select>
+
+        <div id="transferFields" class="hidden">
+          <label for="reference">Referencia de transferencia *</label>
+          <input id="reference" placeholder="Ej. TRF-90421 (dato ficticio)">
+          <div class="muted">La transferencia quedará en estado <strong>En revisión</strong> hasta que supervisión la
+            valide.</div>
+        </div>
+
+        <div id="creditFields" class="hidden">
+          <label for="buyer">Nombre del comprador *</label>
+          <input id="buyer" placeholder="Nombre ficticio de prueba">
+          <label for="buyerId">Identificación del comprador (dato ficticio) *</label>
+          <input id="buyerId" placeholder="Ej. 0000000000">
+          <div class="muted">El crédito quedará en estado <strong>Pendiente de crédito</strong> hasta autorización de
+            administración.</div>
+        </div>
+
+        <label for="notes">Observación (opcional)</label>
+        <input id="notes" placeholder="Detalle adicional de la venta">
+
+        <div class="actions">
+          <button type="button" id="submitSale">Validar y registrar venta</button>
+          <button type="button" class="secondary" id="clearCart">Cancelar / vaciar carrito</button>
+        </div>
+        <div id="message" class="notice">Selecciona productos para comenzar.</div>
+      </section>
+
+      <section class="panel" id="sectionTracking" data-section="tracking">
+        <div class="panel-head">
+          <div>
+            <h2>2. Seguimiento de pedidos y administración</h2>
+            <div class="muted">Supervisión valida transferencias y autoriza o rechaza créditos pendientes.</div>
+          </div>
+          <span class="pill warn" id="pendingQueuePill">0 pendientes</span>
+        </div>
+
+        <div id="adminPendingNotice" class="notice warn hidden"></div>
+
+        <div class="actions" style="margin-top:8px">
+          <button type="button" class="secondary hidden" id="reset">Restablecer datos de demostración</button>
+        </div>
+
+        <div class="filter-bar">
+          <div>
+            <label for="salesSearch" style="margin:0 0 4px">Buscar pedido (ID, comprador, referencia o producto)</label>
+            <input id="salesSearch" placeholder="Ej. TRF, Ana o P001">
+          </div>
+          <div>
+            <label for="statusFilter" style="margin:0 0 4px">Filtrar por estado</label>
+            <select id="statusFilter">
+              <option value="ALL">Todos los estados</option>
+              <option value="Confirmada">Confirmada</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Pendiente de crédito">Pendiente de crédito</option>
+              <option value="Rechazada">Rechazada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID / Fecha</th>
+                <th>Detalle</th>
+                <th>Total</th>
+                <th>Pago / Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="sales"></tbody>
+          </table>
+        </div>
+
+        <h3>Flujo y reglas del proceso BPMN</h3>
+        <div class="bpmn-flow">
+          <div class="bpmn-step">
+            <strong>1. Cajero / asesor</strong>
+            <span>Busca productos, arma el carrito y captura pago.</span>
+          </div>
+          <div class="bpmn-step">
+            <strong>2. Aplicación / sistema</strong>
+            <span>Valida carrito, precios, stock y datos obligatorios.</span>
+          </div>
+          <div class="bpmn-step">
+            <strong>3. Administración</strong>
+            <span>Aprueba o rechaza transferencias y créditos pendientes.</span>
+          </div>
+          <div class="bpmn-step">
+            <strong>4. Cierre e inventario</strong>
+            <span>Descuenta existencias solo al confirmar; nunca al rechazar.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Inventory Management Section -->
+    <section class="panel" id="sectionInventory" data-section="inventory">
+      <div class="panel-head">
+        <div>
+          <h2>3. Inventario y administración de catálogo</h2>
+          <div class="muted">Catálogo ficticio. El perfil Administración / supervisión puede editar precios, reponer
+            existencias o agregar productos de demostración.</div>
+        </div>
+        <div class="pill info" id="inventoryValuation">Valor total en stock: $0.00</div>
+      </div>
+
+      <div id="adminAddProductBox" class="admin-add-box hidden">
+        <strong style="font-size:13px;color:var(--navy)">Agregar producto de demostración (solo Administración)</strong>
+        <div class="admin-add-grid">
+          <div>
+            <label for="newCode">Código</label>
+            <input id="newCode" placeholder="P007">
+          </div>
+          <div>
+            <label for="newName">Nombre del producto</label>
+            <input id="newName" placeholder="Nombre ficticio">
+          </div>
+          <div>
+            <label for="newPrice">Precio ($)</label>
+            <input id="newPrice" type="number" min="0.01" step="0.01" placeholder="2.50">
+          </div>
+          <div>
+            <label for="newStock">Stock</label>
+            <input id="newStock" type="number" min="0" step="1" placeholder="10">
+          </div>
+          <div>
+            <button type="button" id="addProductBtn" class="success">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Existencias</th>
+              <th>Estado</th>
+              <th>Valorizado</th>
+              <th>Gestión (supervisión)</th>
+            </tr>
+          </thead>
+          <tbody id="inventory"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Prototipo académico · Los productos y ventas se conservan en <code>localStorage</code> de este navegador · No
+    usar datos ni contraseñas reales.</footer>
+
+  <script>
+    const LOW_STOCK_THRESHOLD = 5;
+
+    const initialProducts = [
+      { id: 1, code: "P001", name: "Granola natural", price: 5.00, stock: 20 },
+      { id: 2, code: "P002", name: "Barra de granola", price: 1.50, stock: 30 },
+      { id: 3, code: "P003", name: "Jugo natural", price: 2.00, stock: 15 },
+      { id: 4, code: "P004", name: "Panadería sin gluten", price: 3.00, stock: 12 },
+      { id: 5, code: "P005", name: "Mix de frutos secos", price: 4.25, stock: 10 },
+      { id: 6, code: "P006", name: "Yogurt griego artesanal", price: 2.75, stock: 8 }
+    ];
+
+    function loadProducts() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("bpm_products") || "null");
+        if (!Array.isArray(raw) || !raw.length) return JSON.parse(JSON.stringify(initialProducts));
+        return raw.map((p, idx) => ({
+          id: Number(p.id) || (idx + 1),
+          code: String(p.code || ("P" + String(p.id || idx + 1).padStart(3, "0"))),
+          name: String(p.name || "Producto"),
+          price: Number(p.price) || 0,
+          stock: Math.max(0, Math.floor(Number(p.stock) || 0))
+        }));
+      } catch (_) {
+        return JSON.parse(JSON.stringify(initialProducts));
+      }
+    }
+
+    function loadSales() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("bpm_sales") || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    let products = loadProducts();
+    let sales = loadSales();
+    let cart = {};
+    let stockIssue = null;
+    let activeView = "all";
+
+    const $ = id => document.getElementById(id);
+    const money = n => "$" + Number(n || 0).toFixed(2);
+    const role = () => $("role").value;
+    const esc = s => String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+    function nextSaleId() {
+      const maxExisting = sales.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0);
+      return Math.max(Date.now(), maxExisting + 1);
+    }
+
+    function save() {
+      localStorage.setItem("bpm_products", JSON.stringify(products));
+      localStorage.setItem("bpm_sales", JSON.stringify(sales));
+      render();
+    }
+
+    function clearFieldErrors() {
+      ["reference", "buyer", "buyerId"].forEach(id => $(id).classList.remove("invalid"));
+    }
+
+    function msg(text, tone = "info") {
+      const el = $("message");
+      el.textContent = text;
+      el.className = "notice" + (tone === "error" ? " error" : tone === "success" ? " success" : tone === "warn" ? " warn" : "");
+    }
+
+    function showStockAlert(product, requestedQty) {
+      stockIssue = { productId: product.id, requestedQty };
+      const alternatives = products.filter(p => p.id !== product.id && p.stock > 0);
+      const altText = alternatives.length
+        ? "Alternativas con stock: " + alternatives.slice(0, 3).map(p => `${p.name} (${p.code}, disp: ${p.stock})`).join(", ") + "."
+        : "No hay otros productos con stock disponible.";
+      const box = $("stockAlert");
+      box.innerHTML = `
+    <div><strong>Stock insuficiente para ${esc(product.name)} (${esc(product.code)}):</strong>
+    se solicitaron ${esc(requestedQty)} unidad(es) y solo hay ${esc(product.stock)} disponible(s). ${esc(altText)}</div>
+    <div class="actions">
+      <button type="button" class="sm warn" onclick="reduceToAvailable(${product.id})">${product.stock > 0 ? "Reducir a " + product.stock : "Quitar del carrito"}</button>
+      <button type="button" class="sm secondary" onclick="chooseAlternative()">Elegir alternativa</button>
+      <button type="button" class="sm danger" onclick="cancelSale()">Cancelar venta</button>
+    </div>`;
+      box.classList.remove("hidden");
+    }
+
+    function hideStockAlert() {
+      stockIssue = null;
+      $("stockAlert").classList.add("hidden");
+      $("stockAlert").innerHTML = "";
+    }
+
+    function reduceToAvailable(id) {
+      if (role() !== "cajero") return;
+      const p = products.find(x => x.id === id);
+      if (!p || p.stock <= 0) {
+        delete cart[id];
+        msg("Se retiró el producto sin existencias del carrito.", "warn");
+      } else {
+        cart[id] = p.stock;
+        msg(`Cantidad de ${p.name} ajustada al stock disponible (${p.stock}).`, "success");
+      }
+      hideStockAlert();
+      render();
+    }
+
+    function chooseAlternative() {
+      hideStockAlert();
+      $("search").value = "";
+      renderProducts();
+      $("search").focus();
+      msg("Busca o selecciona un producto alternativo con stock disponible.", "info");
+    }
+
+    function cancelSale() {
+      if (role() !== "cajero") return;
+      cart = {};
+      $("reference").value = "";
+      $("buyer").value = "";
+      $("buyerId").value = "";
+      $("notes").value = "";
+      clearFieldErrors();
+      hideStockAlert();
+      render();
+      msg("Venta cancelada y carrito vaciado.", "warn");
+    }
+
+    function cartTotal() {
+      return Object.entries(cart).reduce((sum, [id, q]) => {
+        const p = products.find(x => x.id === Number(id));
+        if (!p || !Number.isFinite(q) || q < 0) return sum;
+        return sum + p.price * q;
+      }, 0);
+    }
+
+    function renderProducts() {
+      const term = $("search").value.trim().toLowerCase();
+      const isCashier = role() === "cajero";
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(term) || p.code.toLowerCase().includes(term)
+      );
+      $("products").innerHTML = filtered.map(p => {
+        const stockBadge = p.stock === 0
+          ? '<span class="pill bad">Agotado</span>'
+          : p.stock <= LOW_STOCK_THRESHOLD
+            ? `<span class="pill warn">${p.stock}</span>`
+            : `${p.stock}`;
+        return `<tr>
+      <td><span class="code-tag">${esc(p.code)}</span></td>
+      <td>${esc(p.name)}</td>
+      <td>${money(p.price)}</td>
+      <td>${stockBadge}</td>
+      <td><button type="button" class="sm" ${!isCashier || p.stock < 1 ? "disabled" : ""} onclick="add(${p.id})">Agregar</button></td>
+    </tr>`;
+      }).join("") || '<tr><td colspan="5" class="muted">No se encontraron productos para esa búsqueda.</td></tr>';
+    }
+
+    function add(id) {
+      if (role() !== "cajero") {
+        msg("Permiso denegado: solo el perfil Cajero / asesor puede agregar productos.", "error");
+        return;
+      }
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const current = Number(cart[id] || 0);
+      const next = current + 1;
+      if (next > p.stock) {
+        msg(`Stock insuficiente para ${p.name}. Reduce la cantidad, elige alternativa o cancela.`, "error");
+        showStockAlert(p, next);
+        return;
+      }
+      cart[id] = next;
+      hideStockAlert();
+      render();
+    }
+
+    function stepCart(id, delta) {
+      if (role() !== "cajero") return;
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const current = Number(cart[id] || 0);
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[id];
+        hideStockAlert();
+        render();
+        return;
+      }
+      if (next > p.stock) {
+        msg(`Stock insuficiente para ${p.name} (disponible: ${p.stock}).`, "error");
+        showStockAlert(p, next);
+        return;
+      }
+      cart[id] = next;
+      hideStockAlert();
+      render();
+    }
+
+    function setCartQty(id, rawVal) {
+      if (role() !== "cajero") return;
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const val = Number(rawVal);
+      if (!Number.isInteger(val) || val < 1) {
+        cart[id] = rawVal === "" ? 0 : val;
+        msg(`Cantidad no válida para ${p.name}. Ingresa un entero mayor o igual a 1.`, "error");
+        renderCart();
+        return;
+      }
+      if (val > p.stock) {
+        cart[id] = val;
+        msg(`Stock insuficiente para ${p.name}: solicitaste ${val} y hay ${p.stock}.`, "error");
+        showStockAlert(p, val);
+        renderCart();
+        return;
+      }
+      cart[id] = val;
+      hideStockAlert();
+      render();
+    }
+
+    function removeItem(id) {
+      if (role() !== "cajero") return;
+      delete cart[id];
+      if (stockIssue && stockIssue.productId === id) hideStockAlert();
+      render();
+    }
+
+    function renderCart() {
+      const isCashier = role() === "cajero";
+      const entries = Object.entries(cart);
+      $("cart").innerHTML = entries.map(([id, q]) => {
+        const p = products.find(x => x.id === Number(id));
+        if (!p) return "";
+        const validQty = Number.isInteger(q) && q >= 1 && q <= p.stock;
+        const sub = Number.isFinite(q) && q > 0 ? p.price * q : 0;
+        return `<tr>
+      <td><span class="code-tag">${esc(p.code)}</span> ${esc(p.name)}<br><span class="muted">${money(p.price)} c/u · Disp: ${p.stock}</span></td>
+      <td>
+        <div class="qty-ctrl">
+          <button type="button" class="sm secondary" ${!isCashier ? "disabled" : ""} onclick="stepCart(${p.id},-1)" aria-label="Disminuir">-</button>
+          <input type="number" min="1" step="1" class="${validQty ? "" : "invalid"}" value="${esc(q)}" ${!isCashier ? "disabled" : ""} onchange="setCartQty(${p.id}, this.value)">
+          <button type="button" class="sm secondary" ${!isCashier ? "disabled" : ""} onclick="stepCart(${p.id},1)" aria-label="Aumentar">+</button>
+        </div>
+      </td>
+      <td>${money(sub)}</td>
+      <td><button type="button" class="sm danger" ${!isCashier ? "disabled" : ""} onclick="removeItem(${p.id})">Quitar</button></td>
+    </tr>`;
+      }).join("") || '<tr><td colspan="4" class="muted">El carrito está vacío.</td></tr>';
+      $("grandTotal").textContent = "Total: " + money(cartTotal());
+    }
+
+    function statusPill(status) {
+      const s = String(status || "");
+      let cls = "bad";
+      if (s === "Confirmada") cls = "ok";
+      else if (s === "En revisión" || s === "Pendiente de crédito") cls = "warn";
+      return `<span class="pill ${cls}">${esc(s)}</span>`;
+    }
+
+    function saleDetailsHTML(s) {
+      const parts = [];
+      if (s.reference) parts.push(`Ref: <strong>${esc(s.reference)}</strong>`);
+      if (s.buyer) parts.push(`Comprador: <strong>${esc(s.buyer)}</strong> (ID: ${esc(s.buyerId || "N/A")})`);
+      if (s.notes) parts.push(`Obs: ${esc(s.notes)}`);
+      if (s.reason) parts.push(`Nota: ${esc(s.reason)}`);
+      return parts.length ? `<div class="muted" style="margin-top:4px">${parts.join("<br>")}</div>` : "";
+    }
+
+    function actionHTML(s) {
+      if (role() !== "admin") return '<span class="muted">Solo supervisión</span>';
+      if (s.status === "En revisión") {
+        return `<div class="actions" style="margin-top:0">
+      <button type="button" class="sm success" onclick="approve(${s.id})">Aprobar</button>
+      <button type="button" class="sm danger" onclick="reject(${s.id})">Rechazar</button>
+    </div>`;
+      }
+      if (s.status === "Pendiente de crédito") {
+        return `<div class="actions" style="margin-top:0">
+      <button type="button" class="sm success" onclick="approve(${s.id})">Autorizar crédito</button>
+      <button type="button" class="sm danger" onclick="reject(${s.id})">Rechazar</button>
+    </div>`;
+      }
+      return '<span class="muted">Cerrada</span>';
+    }
+
+    function renderSales() {
+      const filter = $("statusFilter").value;
+      const query = ($("salesSearch") ? $("salesSearch").value : "").trim().toLowerCase();
+      const list = sales.slice().reverse().filter(s => {
+        if (filter !== "ALL" && s.status !== filter) return false;
+        if (!query) return true;
+        const hay = [
+          String(s.id),
+          s.payment || "",
+          s.reference || "",
+          s.buyer || "",
+          s.buyerId || "",
+          s.notes || "",
+          ...(s.items || []).map(i => `${i.code || ""} ${i.name || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(query);
+      });
+
+      $("sales").innerHTML = list.map(s => `<tr>
+    <td><strong>#${esc(s.id)}</strong><br><span class="muted">${esc(s.date)}</span></td>
+    <td>${(s.items || []).map(i => `${i.code ? `<span class="code-tag">${esc(i.code)}</span> ` : ""}${esc(i.name)} × ${esc(i.qty)}`).join("<br>")}</td>
+    <td><strong>${money(s.total)}</strong></td>
+    <td>${esc(s.payment)}<br>${statusPill(s.status)}${saleDetailsHTML(s)}</td>
+    <td>${actionHTML(s)}</td>
+  </tr>`).join("") || '<tr><td colspan="5" class="muted">No hay ventas registradas para este criterio.</td></tr>';
+    }
+
+    function stockStatusPill(stock) {
+      if (stock === 0) return '<span class="pill bad">Agotado</span>';
+      if (stock <= LOW_STOCK_THRESHOLD) return '<span class="pill warn">Stock bajo</span>';
+      return '<span class="pill ok">Óptimo</span>';
+    }
+
+    function renderInventory() {
+      const isAdmin = role() === "admin";
+      let valuation = 0;
+      $("inventory").innerHTML = products.map(p => {
+        const val = p.price * p.stock;
+        valuation += val;
+        return `<tr>
+      <td><span class="code-tag">${esc(p.code)}</span></td>
+      <td>${esc(p.name)}</td>
+      <td>${isAdmin
+            ? `<input class="inv-input" id="invPrice_${p.id}" type="number" min="0.01" step="0.01" value="${p.price.toFixed(2)}">`
+            : money(p.price)}</td>
+      <td>${isAdmin
+            ? `<input class="inv-input" id="invStock_${p.id}" type="number" min="0" step="1" value="${p.stock}">`
+            : p.stock}</td>
+      <td>${stockStatusPill(p.stock)}</td>
+      <td>${money(val)}</td>
+      <td>${isAdmin
+            ? `<div class="actions" style="margin-top:0">
+            <button type="button" class="sm secondary" onclick="updateInventory(${p.id})">Guardar</button>
+            <button type="button" class="sm success" onclick="restockProduct(${p.id}, 5)">+5 u.</button>
+          </div>`
+            : '<span class="muted">Solo supervisión</span>'}</td>
+    </tr>`;
+      }).join("");
+      $("inventoryValuation").textContent = "Valor total en stock: " + money(valuation);
+    }
+
+    function restockProduct(id, amount) {
+      if (role() !== "admin") {
+        msg("Permiso denegado: solo Administración / supervisión puede reponer existencias.", "error");
+        return;
+      }
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.stock += amount;
+      save();
+      msg(`Se agregaron ${amount} unidades a ${p.name} (${p.code}). Stock actual: ${p.stock}.`, "success");
+    }
+
+    function updateInventory(id) {
+      if (role() !== "admin") {
+        msg("Permiso denegado: solo Administración / supervisión puede editar el inventario.", "error");
+        return;
+      }
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const rawPrice = $(`invPrice_${id}`).value.trim();
+      const rawStock = $(`invStock_${id}`).value.trim();
+      const newPrice = Number(rawPrice);
+      const newStock = Number(rawStock);
+      if (!rawPrice || !Number.isFinite(newPrice) || newPrice <= 0) {
+        msg("El precio debe ser mayor a $0.00.", "error");
+        return;
+      }
+      if (!rawStock || !Number.isInteger(newStock) || newStock < 0) {
+        msg("Las existencias deben ser un número entero mayor o igual a 0.", "error");
+        return;
+      }
+      p.price = Math.round(newPrice * 100) / 100;
+      p.stock = newStock;
+      save();
+      msg(`Inventario actualizado para ${p.name} (${p.code}): ${money(p.price)}, stock ${p.stock}.`, "success");
+    }
+
+    function addNewProduct() {
+      if (role() !== "admin") {
+        msg("Permiso denegado: solo Administración / supervisión puede agregar productos.", "error");
+        return;
+      }
+      const code = $("newCode").value.trim().toUpperCase();
+      const name = $("newName").value.trim();
+      const rawPrice = $("newPrice").value.trim();
+      const rawStock = $("newStock").value.trim();
+      const price = Number(rawPrice);
+      const stock = Number(rawStock);
+
+      if (!code || !name) {
+        msg("Completa código y nombre para agregar el producto.", "error");
+        return;
+      }
+      if (products.some(p => p.code.toUpperCase() === code)) {
+        msg(`Ya existe un producto con el código ${code}.`, "error");
+        return;
+      }
+      if (!rawPrice || !Number.isFinite(price) || price <= 0) {
+        msg("El precio del nuevo producto debe ser mayor a $0.00.", "error");
+        return;
+      }
+      if (!rawStock || !Number.isInteger(stock) || stock < 0) {
+        msg("El stock inicial debe ser un entero mayor o igual a 0.", "error");
+        return;
+      }
+      const nextId = products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
+      products.push({ id: nextId, code, name, price: Math.round(price * 100) / 100, stock });
+      $("newCode").value = "";
+      $("newName").value = "";
+      $("newPrice").value = "";
+      $("newStock").value = "";
+      save();
+      msg(`Producto ${name} (${code}) agregado al catálogo de demostración.`, "success");
+    }
+
+    function renderStats() {
+      const total = sales.length;
+      const confirmedList = sales.filter(s => s.status === "Confirmada");
+      const reviewCount = sales.filter(s => s.status === "En revisión").length;
+      const creditCount = sales.filter(s => s.status === "Pendiente de crédito").length;
+      const rejectedCount = sales.filter(s => s.status === "Rechazada").length;
+      const pending = reviewCount + creditCount;
+      const revenue = confirmedList.reduce((a, s) => a + Number(s.total || 0), 0);
+      const rate = total ? Math.round((confirmedList.length / total) * 100) : 0;
+      const avg = confirmedList.length ? revenue / confirmedList.length : 0;
+      const totalUnits = products.reduce((a, p) => a + p.stock, 0);
+      const alertProds = products.filter(p => p.stock <= LOW_STOCK_THRESHOLD).length;
+
+      $("sTotal").textContent = total;
+      $("sTotalSub").textContent = `${rejectedCount} rechazada(s)`;
+      $("sApproved").textContent = confirmedList.length;
+      $("sRate").textContent = `Tasa de confirmación: ${rate}%`;
+      $("sPending").textContent = pending;
+      $("sPendingSub").textContent = `${reviewCount} revisión · ${creditCount} crédito`;
+      $("sRevenue").textContent = money(revenue);
+      $("sAvgTicket").textContent = `Ticket promedio: ${money(avg)}`;
+      $("sStockUnits").textContent = totalUnits;
+      $("sLowStockCount").textContent = alertProds ? `${alertProds} producto(s) en alerta` : "Stock saludable";
+      $("pendingQueuePill").textContent = `${pending} pendiente(s)`;
+      $("chartTotalBadge").textContent = `${total} reg.`;
+
+      const adminBanner = $("adminPendingNotice");
+      if (role() === "admin" && pending > 0) {
+        adminBanner.classList.remove("hidden");
+        adminBanner.textContent = `Tienes ${pending} operación(es) pendiente(s) de decisión (${reviewCount} transferencia(s) en revisión y ${creditCount} crédito(s) por autorizar).`;
+      } else {
+        adminBanner.classList.add("hidden");
+        adminBanner.textContent = "";
+      }
+    }
+
+    function renderCharts() {
+      // 1. BPMN Status Donut Chart (SVG)
+      const statuses = [
+        { label: "Confirmada", color: "#15803d", count: sales.filter(s => s.status === "Confirmada").length },
+        { label: "En revisión", color: "#d97706", count: sales.filter(s => s.status === "En revisión").length },
+        { label: "Pendiente de crédito", color: "#f59e0b", count: sales.filter(s => s.status === "Pendiente de crédito").length },
+        { label: "Rechazada", color: "#dc2626", count: sales.filter(s => s.status === "Rechazada").length }
+      ];
+      const total = sales.length;
+      const r = 42;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const segments = total > 0
+        ? statuses.filter(st => st.count > 0).map(st => {
+          const dash = (st.count / total) * circ;
+          const seg = `<circle cx="56" cy="56" r="${r}" fill="transparent" stroke="${st.color}" stroke-width="18" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" />`;
+          offset += dash;
+          return seg;
+        }).join("")
+        : `<circle cx="56" cy="56" r="${r}" fill="transparent" stroke="#e2e8f0" stroke-width="18" />`;
+
+      $("chartBpmnStatus").innerHTML = `
+    <div class="donut-wrap">
+      <svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Distribución de estados BPMN">
+        <g transform="rotate(-90 56 56)">${segments}</g>
+        <text x="56" y="53" text-anchor="middle" font-size="18" font-weight="800" fill="#0f2742">${total}</text>
+        <text x="56" y="69" text-anchor="middle" font-size="10" fill="#64748b">ventas</text>
+      </svg>
+      <div class="legend">
+        ${statuses.map(st => {
+        const pct = total ? Math.round((st.count / total) * 100) : 0;
+        return `<div class="legend-item">
+            <span class="legend-left"><span class="dot" style="background:${st.color}"></span>${esc(st.label)}</span>
+            <strong>${st.count} (${pct}%)</strong>
+          </div>`;
+      }).join("")}
+      </div>
+    </div>`;
+
+      // 2. Sales by Payment Method
+      const methods = [
+        { key: "Efectivo", color: "#15803d" },
+        { key: "Transferencia", color: "#2563eb" },
+        { key: "Crédito pendiente", color: "#d97706" }
+      ];
+      const methodTotals = methods.map(m => {
+        const group = sales.filter(s => s.payment === m.key);
+        const confirmedAmt = group.filter(s => s.status === "Confirmada").reduce((a, s) => a + Number(s.total || 0), 0);
+        const allAmt = group.reduce((a, s) => a + Number(s.total || 0), 0);
+        return { ...m, count: group.length, confirmedAmt, allAmt };
+      });
+      const maxMethodAmt = Math.max(1, ...methodTotals.map(m => m.allAmt));
+      $("chartPayments").innerHTML = `<div class="bar-list">
+    ${methodTotals.map(m => {
+        const w = m.allAmt > 0 ? Math.max(6, Math.round((m.allAmt / maxMethodAmt) * 100)) : 0;
+        return `<div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>${esc(m.key)}</strong> (${m.count})</span>
+          <span>Conf: <strong>${money(m.confirmedAmt)}</strong> / Total: ${money(m.allAmt)}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${m.color}"></div></div>
+      </div>`;
+      }).join("")}
+  </div>`;
+
+      // 3. Top Confirmed Products
+      const soldMap = {};
+      sales.filter(s => s.status === "Confirmada").forEach(s => {
+        (s.items || []).forEach(i => {
+          const key = i.name || ("#" + i.id);
+          soldMap[key] = (soldMap[key] || 0) + Number(i.qty || 0);
+        });
+      });
+      const topList = Object.entries(soldMap).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      if (!topList.length) {
+        $("chartTopProducts").innerHTML = '<div class="muted">Sin unidades confirmadas todavía.</div>';
+      } else {
+        const maxUnits = Math.max(1, ...topList.map(x => x[1]));
+        $("chartTopProducts").innerHTML = `<div class="bar-list">
+      ${topList.map(([name, qty]) => {
+          const w = Math.max(8, Math.round((qty / maxUnits) * 100));
+          return `<div class="bar-row">
+          <div class="bar-meta"><span>${esc(name)}</span><strong>${qty} u.</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#0284c7"></div></div>
+        </div>`;
+        }).join("")}
+    </div>`;
+      }
+    }
+
+    function renderStockAlerts() {
+      const isAdmin = role() === "admin";
+      const alerts = products.filter(p => p.stock <= LOW_STOCK_THRESHOLD).sort((a, b) => a.stock - b.stock);
+      const badge = $("alertBadge");
+      if (!alerts.length) {
+        badge.className = "pill ok";
+        badge.textContent = "Sin alertas";
+        $("stockAlertsList").innerHTML = `<div class="notice success" style="margin-top:0">Todo el catálogo cuenta con existencias por encima del umbral mínimo (&gt; ${LOW_STOCK_THRESHOLD} unidades).</div>`;
+        return;
+      }
+      const hasOut = alerts.some(p => p.stock === 0);
+      badge.className = hasOut ? "pill bad" : "pill warn";
+      badge.textContent = `${alerts.length} alerta(s)`;
+      $("stockAlertsList").innerHTML = alerts.map(p => {
+        const isOut = p.stock === 0;
+        return `<div class="alert-item ${isOut ? "crit" : "low"}">
+      <div>
+        <span class="code-tag">${esc(p.code)}</span> <strong>${esc(p.name)}</strong><br>
+        <span class="muted">${isOut ? "Sin unidades disponibles" : `Quedan ${p.stock} unidad(es)`}</span>
+      </div>
+      <div>
+        ${isAdmin
+            ? `<button type="button" class="sm success" onclick="restockProduct(${p.id}, 5)">Reponer +5</button>`
+            : stockStatusPill(p.stock)}
+      </div>
+    </div>`;
+      }).join("");
+    }
+
+    function applyViewFilter() {
+      const map = {
+        all: { analytics: true, pos: true, tracking: true, inventory: true },
+        pos: { analytics: false, pos: true, tracking: false, inventory: false },
+        tracking: { analytics: true, pos: false, tracking: true, inventory: false },
+        inventory: { analytics: false, pos: false, tracking: false, inventory: true }
+      };
+      const cfg = map[activeView] || map.all;
+      $("sectionAnalytics").classList.toggle("hidden", !cfg.analytics);
+      $("sectionPos").classList.toggle("hidden", !cfg.pos);
+      $("sectionTracking").classList.toggle("hidden", !cfg.tracking);
+      $("sectionInventory").classList.toggle("hidden", !cfg.inventory);
+      $("mainGrid").classList.toggle("hidden", !cfg.pos && !cfg.tracking);
+      $("mainGrid").classList.toggle("single-col", cfg.pos !== cfg.tracking);
+      document.querySelectorAll("#viewTabs .nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === activeView);
+      });
+    }
+
+    function renderRolePermissions() {
+      const current = role();
+      const isCashier = current === "cajero";
+      const isAdmin = current === "admin";
+
+      $("payment").disabled = !isCashier;
+      $("reference").disabled = !isCashier;
+      $("buyer").disabled = !isCashier;
+      $("buyerId").disabled = !isCashier;
+      $("notes").disabled = !isCashier;
+      $("submitSale").disabled = !isCashier;
+      $("clearCart").disabled = !isCashier;
+      $("reset").disabled = !isAdmin;
+      $("reset").classList.toggle("hidden", !isAdmin);
+      $("adminAddProductBox").classList.toggle("hidden", !isAdmin);
+
+      const badge = $("roleStatus");
+      const banner = $("roleLockBanner");
+      if (isCashier) {
+        badge.className = "pill ok";
+        badge.textContent = "Perfil activo: Cajero / asesor";
+        banner.classList.add("hidden");
+        banner.textContent = "";
+      } else if (isAdmin) {
+        badge.className = "pill warn";
+        badge.textContent = "Perfil activo: Administración / supervisión";
+        banner.classList.remove("hidden");
+        banner.textContent = "Modo supervisión: puedes aprobar o rechazar ventas pendientes, editar inventario, reponer stock y restablecer la demo, pero no registrar ventas nuevas.";
+      } else {
+        badge.className = "pill bad";
+        badge.textContent = "Perfil activo: Cliente (solo consulta)";
+        banner.classList.remove("hidden");
+        banner.textContent = "Modo solo consulta: el perfil Cliente no tiene permisos para registrar ventas, modificar el carrito ni aprobar operaciones.";
+      }
+    }
+
+    function render() {
+      renderRolePermissions();
+      renderProducts();
+      renderCart();
+      renderSales();
+      renderInventory();
+      renderStats();
+      renderCharts();
+      renderStockAlerts();
+      applyViewFilter();
+    }
+
+    function approve(id) {
+      if (role() !== "admin") {
+        msg("Permiso denegado: solo Administración / supervisión puede aprobar operaciones.", "error");
+        return;
+      }
+      const s = sales.find(x => x.id === id);
+      if (!s) return;
+      if (s.status !== "En revisión" && s.status !== "Pendiente de crédito") return;
+
+      const lacking = s.items.find(i => {
+        const prod = products.find(p => p.id === i.id);
+        return !prod || prod.stock < i.qty;
+      });
+      if (lacking) {
+        s.status = "Rechazada";
+        s.reason = `Stock insuficiente al autorizar (${lacking.name})`;
+        save();
+        msg(`No se pudo aprobar #${s.id}: inventario insuficiente para ${lacking.name}. Se marcó rechazada sin descontar stock.`, "error");
+        return;
+      }
+
+      s.items.forEach(i => {
+        const prod = products.find(p => p.id === i.id);
+        prod.stock -= i.qty;
+      });
+      s.status = "Confirmada";
+      s.reason = s.payment === "Transferencia" ? "Transferencia validada por supervisión" : "Crédito autorizado por supervisión";
+      save();
+      msg(`Venta #${s.id} confirmada y existencias actualizadas.`, "success");
+    }
+
+    function reject(id) {
+      if (role() !== "admin") {
+        msg("Permiso denegado: solo Administración / supervisión puede rechazar operaciones.", "error");
+        return;
+      }
+      const s = sales.find(x => x.id === id);
+      if (!s) return;
+      if (s.status !== "En revisión" && s.status !== "Pendiente de crédito") return;
+      s.status = "Rechazada";
+      s.reason = s.payment === "Transferencia" ? "Transferencia rechazada por supervisión" : "Crédito rechazado por supervisión";
+      save();
+      msg(`La venta #${s.id} fue rechazada. No se modificó el inventario.`, "warn");
+    }
+
+    function submit() {
+      clearFieldErrors();
+      if (role() !== "cajero") {
+        msg("Permiso denegado: este perfil no puede registrar ventas.", "error");
+        return;
+      }
+
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        msg("No se puede continuar: el carrito está vacío. Agrega al menos un producto.", "error");
+        return;
+      }
+
+      for (const [id, rawQ] of entries) {
+        const p = products.find(x => x.id === Number(id));
+        const q = Number(rawQ);
+        if (!p) {
+          msg("Validación fallida: uno de los productos del carrito ya no existe en el catálogo.", "error");
+          return;
+        }
+        if (!Number.isInteger(q) || q < 1) {
+          msg(`Cantidad no válida para ${p.name}. Corrige la cantidad (entero >= 1).`, "error");
+          return;
+        }
+        if (q > p.stock) {
+          msg(`Stock insuficiente para ${p.name}: solicitaste ${q} y hay ${p.stock}. Reduce la cantidad, elige alternativa o cancela.`, "error");
+          showStockAlert(p, q);
+          return;
+        }
+      }
+
+      const pay = $("payment").value;
+      const reference = $("reference").value.trim();
+      const buyer = $("buyer").value.trim();
+      const buyerId = $("buyerId").value.trim();
+      const notes = $("notes").value.trim();
+
+      let status = "Confirmada";
+      if (pay === "Transferencia") {
+        if (!reference) {
+          $("reference").classList.add("invalid");
+          $("reference").focus();
+          msg("Falta la referencia de transferencia. Completa el campo obligatorio para continuar.", "error");
+          return;
+        }
+        status = "En revisión";
+      } else if (pay === "Crédito pendiente") {
+        if (!buyer || !buyerId) {
+          if (!buyer) $("buyer").classList.add("invalid");
+          if (!buyerId) $("buyerId").classList.add("invalid");
+          (!buyer ? $("buyer") : $("buyerId")).focus();
+          msg("Para crédito pendiente debes completar nombre e identificación ficticia del comprador.", "error");
+          return;
+        }
+        status = "Pendiente de crédito";
+      }
+
+      const items = entries.map(([id, q]) => {
+        const p = products.find(x => x.id === Number(id));
+        return { id: p.id, code: p.code, name: p.name, qty: Number(q), price: p.price };
+      });
+
+      const sale = {
+        id: nextSaleId(),
+        date: new Date().toLocaleString("es-EC"),
+        items,
+        total: Math.round(cartTotal() * 100) / 100,
+        payment: pay,
+        reference,
+        buyer,
+        buyerId,
+        notes,
+        status
+      };
+
+      if (status === "Confirmada") {
+        items.forEach(i => {
+          products.find(p => p.id === i.id).stock -= i.qty;
+        });
+      }
+
+      sales.push(sale);
+      cart = {};
+      hideStockAlert();
+      $("reference").value = "";
+      $("buyer").value = "";
+      $("buyerId").value = "";
+      $("notes").value = "";
+      save();
+
+      if (status === "Confirmada") {
+        msg(`Venta #${sale.id} confirmada en efectivo, registrada e inventario actualizado.`, "success");
+      } else if (status === "En revisión") {
+        msg(`Venta #${sale.id} registrada en estado En revisión. Espera validación de supervisión (sin descontar stock).`, "warn");
+      } else {
+        msg(`Crédito #${sale.id} registrado en estado Pendiente de crédito. Requiere autorización de supervisión.`, "warn");
+      }
+    }
+
+    $("role").addEventListener("change", () => {
+      hideStockAlert();
+      clearFieldErrors();
+      render();
+      msg("Perfil activo: " + $("role").selectedOptions[0].text + ".", "info");
+    });
+    $("search").addEventListener("input", renderProducts);
+    $("salesSearch").addEventListener("input", renderSales);
+    $("statusFilter").addEventListener("change", renderSales);
+    $("payment").addEventListener("change", () => {
+      clearFieldErrors();
+      $("transferFields").classList.toggle("hidden", $("payment").value !== "Transferencia");
+      $("creditFields").classList.toggle("hidden", $("payment").value !== "Crédito pendiente");
+    });
+    $("submitSale").addEventListener("click", submit);
+    $("clearCart").addEventListener("click", cancelSale);
+    $("addProductBtn").addEventListener("click", addNewProduct);
+    $("viewTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".nav-tab");
+      if (!btn) return;
+      activeView = btn.dataset.view;
+      applyViewFilter();
+    });
+    $("reset").addEventListener("click", () => {
+      if (role() !== "admin") {
+        msg("Permiso denegado: solo Administración / supervisión puede restablecer los datos de demostración.", "error");
+        return;
+      }
+      if (!confirm("¿Restablecer productos y ventas de demostración?")) return;
+      products = JSON.parse(JSON.stringify(initialProducts));
+      sales = [];
+      cart = {};
+      hideStockAlert();
+      clearFieldErrors();
+      save();
+      msg("Datos de demostración restablecidos.", "info");
+    });
+
+    render();
+  </script>
+</body>
+
+</html>

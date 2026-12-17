@@ -1,0 +1,17 @@
+PROMPT PRINCIPAL PARA GOOGLE ANTIGRAVITY
+
+Crea una aplicación web funcional en español llamada “Gestión de ventas en punto de venta”, basada estrictamente en este proceso BPMN: el cajero/asesor busca productos por nombre o código, agrega productos y cantidades al carrito; selecciona efectivo, transferencia o pago pendiente/crédito autorizado; el sistema valida carrito, precios, existencias y datos del pago; si hay stock y los datos son correctos, registra la venta y actualiza inventario; si falta stock, informa y permite reducir cantidad, elegir alternativa o cancelar; si los datos están incompletos o la venta no es válida, impide continuar y permite corregir; las transferencias requieren referencia y validación antes de marcarse pagadas; el crédito pendiente requiere datos del comprador y autorización de administración/supervisión. Los responsables son Cajero/asesor, Aplicación/sistema, Cliente y Administración/supervisión.
+
+Requisitos:
+1. Crear catálogo ficticio con nombre, precio y stock.
+2. Crear carrito con cantidades, subtotales y total.
+3. Implementar efectivo (confirmación directa), transferencia (referencia obligatoria y estado En revisión), y crédito pendiente (datos del comprador y estado Pendiente de crédito).
+4. Simular perfiles: Cajero registra; Administración aprueba/rechaza transferencias y créditos; Cliente solo consulta.
+5. No permitir carrito vacío, cantidades no válidas ni ventas superiores al stock.
+6. Descontar inventario solo al confirmar la venta; nunca al rechazar.
+7. Guardar ventas y productos en localStorage para conservar datos al recargar.
+8. Mostrar historial, estados reconocibles e indicadores calculados desde los registros: total de ventas, confirmadas, pendientes y total monetario confirmado.
+9. Incluir instrucciones README y diseño adaptable a celular.
+10. No usar contraseñas reales ni datos personales reales. Es un prototipo académico, no un sistema de producción.
+
+Antes de finalizar, prueba: una venta en efectivo exitosa; una transferencia pendiente aprobada; un crédito rechazado; una transferencia sin referencia bloqueada; un carrito vacío bloqueado; el perfil Cliente sin permisos; y persistencia después de recargar.
